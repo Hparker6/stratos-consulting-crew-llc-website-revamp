@@ -1,12 +1,11 @@
 import SectionHeader from './SectionHeader'
 
-function IconTruck() {
+function IconStore() {
   return (
     <svg width="26" height="26" viewBox="0 0 20 20" fill="none">
-      <rect x="1.5" y="5" width="10" height="8" rx="1" stroke="#2f8fff" strokeWidth="1.3" />
-      <path d="M11.5 8h3.5l2.5 3v2h-6V8z" stroke="#2f8fff" strokeWidth="1.3" strokeLinejoin="round" />
-      <circle cx="5.5" cy="14.5" r="1.8" stroke="#2f8fff" strokeWidth="1.3" />
-      <circle cx="14.5" cy="14.5" r="1.8" stroke="#2f8fff" strokeWidth="1.3" />
+      <path d="M3 8.5L4.2 4h11.6L17 8.5" stroke="#2f8fff" strokeWidth="1.3" strokeLinejoin="round" />
+      <path d="M3.5 8.5h13V16a1 1 0 01-1 1h-11a1 1 0 01-1-1V8.5z" stroke="#2f8fff" strokeWidth="1.3" />
+      <path d="M8 17v-4h4v4" stroke="#2f8fff" strokeWidth="1.3" />
     </svg>
   )
 }
@@ -35,39 +34,39 @@ function IconWrench() {
     </svg>
   )
 }
-function IconStack() {
+function IconPin() {
   return (
     <svg width="26" height="26" viewBox="0 0 20 20" fill="none">
-      <path d="M10 2.5L18 7l-8 4.5L2 7l8-4.5z" stroke="#f5b544" strokeWidth="1.3" strokeLinejoin="round" />
-      <path d="M2 11l8 4.5 8-4.5M2 15l8 4.5 8-4.5" stroke="#f5b544" strokeWidth="1.3" strokeLinejoin="round" opacity="0.6" />
+      <path d="M10 18s5.5-4.4 5.5-8.2A5.5 5.5 0 004.5 9.8C4.5 13.6 10 18 10 18z" stroke="#f5b544" strokeWidth="1.3" strokeLinejoin="round" />
+      <circle cx="10" cy="9.5" r="1.8" stroke="#f5b544" strokeWidth="1.3" />
     </svg>
   )
 }
 
 const audiences = [
   {
-    icon: <IconTruck />,
+    icon: <IconStore />,
     tileClass: 'icon-tile-blue',
-    title: 'Distributors',
-    body: 'Multi-line distributors balancing thousands of SKUs, fill-rate promises, and thin margins, where inventory decisions are the business.',
-  },
-  {
-    icon: <IconGear />,
-    tileClass: 'icon-tile-green',
-    title: 'Manufacturers',
-    body: 'Small and mid-size manufacturers who need visibility from raw materials through finished goods, plus forecasts that drive production instead of guesswork.',
+    title: 'Local businesses',
+    body: 'Shops, studios, and storefronts in Dallas–Fort Worth that need a site and a Google listing people can actually use.',
   },
   {
     icon: <IconWrench />,
     tileClass: 'icon-tile-blue',
-    title: 'Industrial Suppliers',
-    body: 'MRO, fastener, electrical, and safety suppliers serving contractors and plants, with high SKU counts, unpredictable demand, and service levels that win or lose accounts.',
+    title: 'Service businesses',
+    body: 'Trades and services where the owner is on a job, and a missed call or a broken form is a lost booking.',
   },
   {
-    icon: <IconStack />,
+    icon: <IconGear />,
     tileClass: 'icon-tile-green',
-    title: 'Wholesalers',
-    body: 'Wholesalers moving volume on tight spreads, where a point of margin, a turn of inventory, or a day of DSO is real money.',
+    title: 'Owner-operated',
+    body: 'Companies small enough that one person still wears every hat, and the tech has to be simple enough to keep.',
+  },
+  {
+    icon: <IconPin />,
+    tileClass: 'icon-tile-green',
+    title: 'Remote',
+    body: 'The same setup for clients outside the metro. The call, the build, and the handoff all work from wherever you are.',
   },
 ]
 
@@ -112,13 +111,13 @@ export default function WhoWeHelp({ variant = 'section', index = '02' }: Props) 
           accent="blue"
           title={
             <>
-              Built for the businesses that{' '}
+              Built for small businesses{' '}
               <em className="emph">
-                move product.
+                that need it to work.
               </em>
             </>
           }
-          lede="We work with $5–50M product businesses running on an ERP, a stack of spreadsheets, and a lot of hard-earned instinct. Our job is to put real numbers behind the instinct."
+          lede="Small local and service businesses in the Dallas–Fort Worth area, and remote. One person, plain answers, fixed prices."
         />
         <div className="mt-12">{cards}</div>
       </div>

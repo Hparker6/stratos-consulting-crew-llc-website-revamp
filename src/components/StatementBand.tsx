@@ -25,9 +25,8 @@ export default function StatementBand() {
         <div className="max-w-[860px]">
           <p className="eyebrow text-[#ffd98a] mb-6">The Stratos idea</p>
           <p className="font-display text-[clamp(2.25rem,1.4rem+2.9vw,3.5rem)] leading-[1.06] tracking-[-0.02em] text-white" style={{ fontWeight: 400 }}>
-            The answers are already in your data.{' '}
-            <em className="italic" style={{ color: '#ffce6b', fontWeight: 460 }}>We build what surfaces them</em>{' '}
-            — and the automation that acts on them.
+            One person. Plain answers. Fixed prices.{' '}
+            <em className="italic" style={{ color: '#ffce6b', fontWeight: 460 }}>You own everything I build.</em>
           </p>
           <Link
             to="/process"

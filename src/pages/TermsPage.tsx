@@ -7,7 +7,7 @@ const EFFECTIVE = 'July 12, 2026'
 export default function TermsPage() {
   usePageMeta(
     'Terms of Use',
-    'Terms of use for the Stratos Consulting Crew LLC website, including the status of pricing ranges, sample dashboards, and content ownership.',
+    'Terms of use for the Stratos Consulting Crew LLC website, including published prices, quoted projects, and content ownership.',
     { breadcrumb: 'Terms of Use' },
   )
 
@@ -41,24 +41,23 @@ export default function TermsPage() {
 
             <div>
               <h2 className="t-h4 mb-3">
-                Pricing ranges are estimates
+                Published prices and written quotes
               </h2>
               <p className="text-muted font-medium text-body">
-                The ranges shown on the pricing page are honest starting estimates, not quotes. Your actual
-                price is fixed in writing after the discovery call, before any work begins, and it will not
-                change unless the scope changes and you approve it.
+                Tech Starter is $750, one time. Tech Partner is $150 per month and is month to month. Bigger
+                projects are quoted in writing before work starts. A price on this website becomes binding
+                only in a signed agreement, and it does not change unless the scope changes and you approve it.
               </p>
             </div>
 
             <div>
               <h2 className="t-h4 mb-3">
-                Sample dashboards use sample data
+                Work shown on this site
               </h2>
               <p className="text-muted font-medium text-body">
-                Every dashboard, chart, and metric shown on this site is built from illustrative sample data
-                and is labeled as such. Nothing shown is a real client's data, and no figure on this site is
-                a promise of any particular result. Analytics outcomes depend on your data and your
-                decisions.
+                The Tellem.ai marketing site is real work: it was designed, built, and launched. It is an
+                example of the kind of site Stratos builds. It is not a promise that a new project will look
+                the same or produce a particular business result.
               </p>
             </div>
 
@@ -68,8 +67,8 @@ export default function TermsPage() {
               </h2>
               <p className="text-muted font-medium text-body">
                 The text, design, code, and graphics on this website belong to Stratos Consulting Crew LLC.
-                Deliverables built during a client engagement are a different matter entirely: those are
-                built in your systems and are yours to keep, as stated in our agreement.
+                Deliverables built during a client engagement are a different matter: you own the site, domain,
+                and accounts, as stated in our agreement.
               </p>
             </div>
 

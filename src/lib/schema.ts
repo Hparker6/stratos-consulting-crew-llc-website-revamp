@@ -27,14 +27,7 @@ const ORG_ID = `${SITE_URL}/#organization`
 const SERVICE_ID = `${SITE_URL}/#service`
 const WEBSITE_ID = `${SITE_URL}/#website`
 
-const SERVICES = [
-  'Executive Dashboards',
-  'Demand & Sales Forecasting',
-  'Inventory Optimization',
-  'Cost Reduction & Profitability',
-  'Automation',
-  'Fractional Analytics Support',
-]
+const SERVICES = ['Tech Starter', 'Tech Partner', 'Systems design, automation, and migrations']
 
 /** Organization — the company itself. Site-wide. */
 export function organizationSchema() {
@@ -51,7 +44,7 @@ export function organizationSchema() {
     image: OG_IMAGE,
     email: CONTACT_EMAIL,
     description:
-      'Analytics, dashboards, and forecasting for small distributors, manufacturers, and wholesalers.',
+      'Small-business tech consulting: websites, Google Business Profile, domains and business email, missed-call text-back, and ongoing support.',
     foundingDate: '2025',
     areaServed: { '@type': 'Country', name: 'United States' },
     contactPoint: {
@@ -76,26 +69,28 @@ export function professionalServiceSchema() {
     image: OG_IMAGE,
     email: CONTACT_EMAIL,
     parentOrganization: { '@id': ORG_ID },
-    priceRange: '$$',
+    priceRange: '$',
     description:
-      'Analytics, dashboards, and forecasting for small distributors and manufacturers.',
+      'Websites, Google Business Profile, domains, business email, and ongoing tech support for small businesses.',
     address: {
       '@type': 'PostalAddress',
       addressRegion: 'TX',
       addressCountry: 'US',
     },
-    areaServed: { '@type': 'Country', name: 'United States' },
+    areaServed: [
+      { '@type': 'AdministrativeArea', name: 'Dallas-Fort Worth' },
+      { '@type': 'Country', name: 'United States' },
+    ],
     knowsAbout: [
-      'Power BI',
-      'SQL',
-      'Python',
-      'Inventory optimization',
-      'Demand forecasting',
-      'Distribution analytics',
+      'Small business websites',
+      'Google Business Profile',
+      'Domain names',
+      'Business email',
+      'Small-business technology',
     ],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
-      name: 'Analytics Services',
+      name: 'Small-business tech services',
       itemListElement: SERVICES.map((name) => ({
         '@type': 'Offer',
         itemOffered: { '@type': 'Service', name },
@@ -155,10 +150,9 @@ export function faqSchema() {
 }
 
 /**
- * Pricing — an OfferCatalog of the four engagements, generated from the same
- * array the cards render. Prices are ranges, so each Offer carries a
- * PriceSpecification with minPrice/maxPrice rather than a single fabricated
- * number, which is both truthful and what Google expects for a range.
+ * Pricing — an OfferCatalog generated from the same array the cards render.
+ * Published prices are a single number (min and max match). Quoted work has
+ * no price in the markup, because the page doesn't show one.
  */
 export function pricingSchema() {
   const url = `${SITE_URL}/pricing`
@@ -166,7 +160,7 @@ export function pricingSchema() {
     '@context': 'https://schema.org',
     '@type': 'OfferCatalog',
     '@id': `${url}#offers`,
-    name: 'Analytics Engagements',
+    name: 'Small-business tech engagements',
     url,
     provider: { '@id': ORG_ID },
     itemListElement: tiers.map((t, i) => ({
@@ -174,22 +168,26 @@ export function pricingSchema() {
       position: i + 1,
       name: t.name,
       description: t.outcome,
-      priceCurrency: 'USD',
-      priceSpecification: {
-        '@type': 'PriceSpecification',
-        priceCurrency: 'USD',
-        minPrice: t.priceLow,
-        maxPrice: t.priceHigh,
-        ...(t.unit === 'month'
-          ? { billingIncrement: 1, unitCode: 'MON', unitText: 'month' }
-          : {}),
-      },
+      ...(t.priceLow != null && t.priceHigh != null
+        ? {
+            priceCurrency: 'USD',
+            priceSpecification: {
+              '@type': 'PriceSpecification',
+              priceCurrency: 'USD',
+              minPrice: t.priceLow,
+              maxPrice: t.priceHigh,
+              ...(t.unit === 'month'
+                ? { billingIncrement: 1, unitCode: 'MON', unitText: 'month' }
+                : {}),
+            },
+          }
+        : {}),
       availability: 'https://schema.org/InStock',
       itemOffered: {
         '@type': 'Service',
         name: t.name,
         description: t.outcome,
-        serviceType: 'Analytics consulting',
+        serviceType: 'Small-business tech consulting',
         provider: { '@id': ORG_ID },
       },
     })),

@@ -93,11 +93,10 @@ export default function Contact() {
           <div className="flex-1 max-w-sm">
             <p className="eyebrow text-secondary mb-3">Let's talk</p>
             <h2 className="t-h3">
-              Book your free discovery call.
+              Book a free 20-minute call.
             </h2>
             <p className="mt-4 text-muted font-medium text-body">
-              30 minutes, no pitch. Tell us where it hurts and we'll tell you honestly whether we can
-              help and what it would take.
+              You tell me what is slowing you down. I tell you what it would take, and the price, before any work starts.
             </p>
             <ul className="mt-5 space-y-3">
               {/* The scheduler link appears only when VITE_BOOKING_URL is set. */}
@@ -119,7 +118,7 @@ export default function Contact() {
               )}
               {[
                 { label: CONTACT_EMAIL, href: CONTACT_MAILTO },
-                { label: 'Serving distributors nationwide' },
+                { label: 'Dallas–Fort Worth and remote' },
                 { label: 'Replies within one business day' },
               ].map((item) => (
                 <li key={item.label} className="flex items-start gap-2 text-[15px] text-muted font-medium">
@@ -176,7 +175,7 @@ export default function Contact() {
                     <label htmlFor="company" className="t-label text-faint block mb-2">
                       Company
                     </label>
-                    <input id="company" name="company" type="text" maxLength={120} autoComplete="organization" placeholder="Acme Supply Co." className="input-dark" />
+                    <input id="company" name="company" type="text" maxLength={120} autoComplete="organization" placeholder="Your company" className="input-dark" />
                   </div>
                   <div>
                     <label htmlFor="email" className="t-label text-faint block mb-2">
@@ -201,7 +200,7 @@ export default function Contact() {
                     name="challenge"
                     rows={4}
                     maxLength={2000}
-                    placeholder="Too much cash tied up in slow-moving inventory..."
+                    placeholder="The website is out of date and we don't show up on Google..."
                     className="input-dark resize-none"
                   />
                 </div>

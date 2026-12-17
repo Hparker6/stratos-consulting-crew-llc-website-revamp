@@ -64,14 +64,13 @@ now-unused grant/deny/settings consent helpers — have been removed.)
 | `phone_click` | ★ | Any `tel:` link. | `link_url`, `page_path` |
 | `file_download` | | Link to pdf/doc/xls/csv/ppt/zip. | `link_url`, `file_extension`, `page_path` |
 | `section_view` | | A key section scrolls ~40% into view. Once per section. | `section`, `page_path` |
-| `dashboard_interaction` | | Click on a sample-dashboard preview or its link. Strong intent signal. | `label`, `link_path`, `page_path` |
+| `dashboard_interaction` | | Legacy event name. Current work links report `cta_click`. | `label`, `link_path`, `page_path` |
 
 ### `label` values for CTAs
 
 `nav_book_call`, `nav_book_call_mobile`, `hero_book_call`, `hero_see_services`,
 `footer_book_call`, `cta_band_book_call`, `contact_pick_a_time`,
-`pricing_discovery_assessment`, `pricing_dashboard_package`,
-`pricing_forecasting_project`, `pricing_monthly_retainer`.
+`pricing_tech_starter`, `pricing_tech_partner`, `pricing_bigger_projects`.
 
 ### GA4 dashboard setup — do this once
 

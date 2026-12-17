@@ -107,7 +107,7 @@ export const EVENT_CATALOG: Record<
     params: ['section', 'page_path'],
   },
   dashboard_interaction: {
-    fires: 'A click on a sample-dashboard preview or its "see the solutions" link — a strong intent signal, since it means the visitor engaged with the actual work product.',
+    fires: 'Legacy event name kept so existing reports do not break. Current work links report cta_click instead.',
     params: ['label', 'link_path', 'page_path'],
   },
 }

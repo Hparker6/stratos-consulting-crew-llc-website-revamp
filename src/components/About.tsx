@@ -41,29 +41,26 @@ export default function About({ index = '05' }: { index?: string }) {
               tone="light"
               title={
                 <>
-                  A data scientist who{' '}
+                  Houston Parker.{' '}
                   <em className="font-display italic" style={{ fontWeight: 500 }}>
-                    speaks distributor.
+                    One person.
                   </em>
                 </>
               }
             />
 
             <p className="mt-5 font-medium text-body-lg text-light-body">
-              I'm Houston Parker. I've spent years inside supply-chain data, building the dashboards,
-              forecasts, and inventory models that tell a distributor what it's actually making, and on what.
+              I'm Houston Parker. I have a BS in Data Science and work full time as a business analyst, so I spend my days turning messy business problems into systems that run.
             </p>
             <p className="mt-4 font-medium text-body-lg text-light-body">
-              I started Stratos because a $10M distributor asks the same questions a $10B one does, and
-              nobody was answering them at a price that made sense.
+              Stratos is where I do that for small businesses: websites, Google listings, email, and the setup behind them. I keep it simple, I write everything down, and you own everything I build.
             </p>
             <p className="mt-4 text-body-lg text-light-ink font-semibold">
-              You work with me directly — not a junior who inherited your account, not a rotating
-              offshore team. The person on the discovery call is the person who builds it.
+              You work with me directly. The person on the call is the person who builds it.
             </p>
 
             <div className="mt-6 flex flex-wrap gap-2">
-              {['BS, Data Science', 'Power BI · SQL · Python', 'Remote-Friendly'].map((chip) => (
+              {['BS, Data Science', 'Business analyst', 'Dallas–Fort Worth & remote'].map((chip) => (
                 <span
                   key={chip}
                   className="font-mono text-label-xs uppercase tracking-[0.1em] font-medium px-3 py-[6px] rounded-full bg-[var(--fill-light)] border border-[rgba(10,22,40,0.15)] text-light-ink"

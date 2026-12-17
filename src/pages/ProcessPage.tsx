@@ -5,8 +5,8 @@ import ProcessJourney from '../components/ProcessJourney'
 
 export default function ProcessPage() {
   usePageMeta(
-    'Our Process: Fixed-Scope Analytics Consulting',
-    'How a Stratos engagement works: free discovery call, fixed-fee data assessment, fixed-scope build, implementation and training, and optional month-to-month optimization.',
+    'Our Process: Free Call, Fixed Quote, Build, Handoff',
+    'How a Stratos engagement works: a free 20-minute call, a one-page fixed quote, a build you review before it goes live, and a handoff you own.',
     { breadcrumb: 'Our Process' },
   )
 
@@ -16,22 +16,21 @@ export default function ProcessPage() {
         eyebrow="Our Process"
         title={
           <>
-            Low risk by design, <span className="gradient-text italic">every step of the way.</span>
+            Four steps. <span className="gradient-text italic">You own the result.</span>
           </>
         }
-        lede="Each phase is scoped and priced before it starts, ends with something you own, and earns the next one. You can stop after any step and keep everything produced so far."
+        lede="A free call, a fixed quote, a build you review, and a handoff. You can stop after the quote and keep the page. Nothing goes live until you have seen it."
       />
 
       <section className="relative overflow-hidden section-sm bg-bg">
         <div className="relative container-page">
           <ProcessJourney />
 
-          {/* Principles strip: three promises, one line each. */}
           <div className="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-5">
             {[
-              { title: 'Fixed scope, fixed price', body: 'Quoted before it starts. No open-ended billing.' },
-              { title: 'You own everything', body: 'Dashboards, models, code, docs. Even if we part ways.' },
-              { title: 'Stop anywhere', body: 'Each phase stands alone, and has to earn the next.' },
+              { title: 'Fixed price, written first', body: 'One page, one price, before the build starts.' },
+              { title: 'You own everything', body: 'Site, domain, and accounts, plus a short guide.' },
+              { title: 'Month to month', body: 'Tech Partner has no long contract. Cancel when you want.' },
             ].map((p) => (
               <div key={p.title} className="card p-6 text-center" data-reveal>
                 <h3 className="t-h5 text-text-base mb-2">{p.title}</h3>
@@ -42,7 +41,7 @@ export default function ProcessPage() {
         </div>
       </section>
 
-      <CTABand title="Step one is free." body="The discovery call costs nothing and decides everything else. 30 minutes, no pitch, and an honest answer about fit." />
+      <CTABand title="Step one is free." body="Twenty minutes. You tell me what is slowing you down. I tell you the price before any work starts." />
     </>
   )
 }

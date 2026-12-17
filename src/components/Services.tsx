@@ -75,39 +75,39 @@ const GOLD = '#f5b544'
 const services: Service[] = [
   {
     icon: IconGrid, accent: BLUE, glow: 'rgba(47,143,255,0.16)', num: '01',
-    title: 'Executive Dashboards',
-    body: 'Your Monday meeting shouldn’t open with someone asking which spreadsheet is the current one. One screen, one set of numbers, everyone looking at the same thing.',
-    tag: 'Visibility',
+    title: 'Website',
+    body: 'A fast, mobile-friendly site, up to five pages, with a contact form that actually reaches your inbox.',
+    tag: 'Tech Starter',
   },
   {
     icon: IconTrend, accent: GOLD, glow: 'rgba(245,181,68,0.14)', num: '02',
-    title: 'Demand & Sales Forecasting',
-    body: 'If every purchase order feels like an educated guess, nothing is telling you what next month looks like.',
-    tag: 'Planning',
+    title: 'Google Business Profile',
+    body: 'Set up or cleaned up, so the business shows up when someone nearby searches for what you do.',
+    tag: 'Get found',
   },
   {
     icon: IconBox, accent: BLUE, glow: 'rgba(47,143,255,0.16)', num: '03',
-    title: 'Inventory Optimization',
-    body: 'You already know the fast movers stock out and the dead stuff never leaves. What you can’t see is what that costs you this quarter.',
-    tag: 'Working capital',
+    title: 'Domain and email',
+    body: 'Your domain and business email, set up properly, on accounts you own.',
+    tag: 'Your name',
   },
   {
     icon: IconDollar, accent: GOLD, glow: 'rgba(245,181,68,0.14)', num: '04',
-    title: 'Cost Reduction & Profitability',
-    body: 'Everyone can name the biggest customer. Almost nobody can name the most profitable one.',
-    tag: 'Margin',
+    title: 'Missed-call text-back',
+    body: 'A missed call still turns into a lead, instead of disappearing when you are on a job.',
+    tag: 'Leads',
   },
   {
     icon: IconBolt, accent: BLUE, glow: 'rgba(47,143,255,0.16)', num: '05',
-    title: 'Automation & AI',
-    body: 'Somebody on your team loses every Friday to a report they rebuild by hand. It should build itself — and increasingly, it can flag what needs a human before you ask.',
-    tag: 'Time back',
+    title: 'SEO, analytics, security',
+    body: 'Basic SEO, analytics, and security headers, so the site is findable and locked down from day one.',
+    tag: 'Included',
   },
   {
     icon: IconOrbit, accent: GOLD, glow: 'rgba(245,181,68,0.14)', num: '06',
-    title: 'Ongoing Analytics Partnership',
-    body: 'The dashboard answers the questions you had in March. By June you have new ones — rent the analyst instead of hiring one.',
-    tag: 'Fractional', metric: '$1.5k–$4k / mo · month-to-month', wide: true,
+    title: 'Tech Partner',
+    body: 'Site updates, fixes, hosting checks, and a quick answer when a tool, account, or login stops working. Renewals watched so nothing lapses.',
+    tag: 'Ongoing', metric: '$150 / mo · month-to-month', wide: true,
   },
 ]
 
@@ -158,13 +158,13 @@ export default function Services() {
           accent="gold"
           title={
             <>
-              Six things owners ask us{' '}
+              What gets set up{' '}
               <em className="emph">
-                for most.
+                the first time.
               </em>
             </>
           }
-          lede="Analytics, automation, and AI — built on your numbers, in the systems you already pay for. Take one, or hand us the whole thing."
+          lede="Tech Starter is $750, once. It covers the website, Google listing, domain, email, and missed-call text-back. Bigger systems work is quoted."
         />
 
         {/* Gapless architectural bento — hairline seams, no boxes-in-boxes. */}
@@ -176,7 +176,7 @@ export default function Services() {
 
         <div className="mt-10 flex flex-wrap gap-x-7 gap-y-3 items-center">
           <Link to="/solutions" className="link-underline">
-            See each one solved, with a sample dashboard →
+            See the offers, including quoted projects →
           </Link>
         </div>
       </div>

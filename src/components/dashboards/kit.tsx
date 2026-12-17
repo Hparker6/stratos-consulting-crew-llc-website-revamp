@@ -23,7 +23,7 @@ export const CHART = {
   textFaint: '#7f8ba0',
 }
 
-/** Window chrome + prominent fictional-data label around every sample dashboard. */
+/** Window chrome around the process walkthrough. */
 export function DashFrame({ filename, children }: { filename: string; children: ReactNode }) {
   return (
     <div
@@ -46,7 +46,7 @@ export function DashFrame({ filename, children }: { filename: string; children: 
           className="ml-auto font-mono text-[9px] uppercase tracking-[0.12em] font-bold px-2 py-[3px] rounded-[5px] flex-shrink-0"
           style={{ background: 'rgba(217,119,6,0.16)', border: '1px solid rgba(217,119,6,0.4)', color: '#f0a83f' }}
         >
-          Sample · Fictional Data
+          Walkthrough
         </span>
       </div>
       <div className="p-4 space-y-3">{children}</div>

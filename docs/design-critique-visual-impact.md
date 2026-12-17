@@ -6,7 +6,7 @@
 
 ## The 10-second verdict
 
-Someone lands, scrolls once, and decides. Right now the decision is: **"This is a clean, capable, dark SaaS template."** That is a compliment and a problem. It reads as *organized* and *trustworthy* — but not *expensive*, not *memorable*, and it never once makes you stop scrolling. Everything lives on a single flat plane of the same navy. Nothing is dramatically lit, nothing has real depth, and the one thing you actually sell — beautiful dashboards — is represented by fake flat rectangles that look like placeholders. A CEO would think "fine." A CEO would not think "I need to talk to these people."
+Someone lands, scrolls once, and decides. Right now the decision is: **"This is a clean, capable, dark SaaS template."** That is a compliment and a problem. It reads as *organized* and *trustworthy* — but not *expensive*, not *memorable*, and it never once makes you stop scrolling. Everything lives on a single flat plane of the same navy. Nothing is dramatically lit, nothing has real depth, and the product frames are fake flat rectangles that look like stand-ins. A CEO would think "fine." A CEO would not think "I need to talk to these people."
 
 You are one confident art-direction pass away from premium. The bones are good. The surface is generic.
 
@@ -65,8 +65,8 @@ One photo: the founder headshot, and it's actively working against you. It's a c
 ### Illustration
 There isn't any, really — just icon glyphs in rounded squares. They're fine, generic Lucide-style icons, doing an honest job and adding zero personality or memorability. No custom mark, no signature graphic language, no ownable visual motif that could live on a slide deck or a business card. A firm that sells *insight* has no visual metaphor for insight anywhere on the page.
 
-### Dashboard visuals
-**This is the section that should carry the whole site, and it's the weakest link.** You sell beautiful dashboards. The "dashboards" on the page are flat solid-color rectangles standing in for bars, a couple of thin line squiggles, and KPI tiles with numbers. They look like *wireframes of a dashboard*, not a dashboard. A CEO's instant, unconscious read is: "if this is their idea of a beautiful dashboard, mine will look like a wireframe too." Your single most important proof asset is undercutting your core promise. These need to look like genuinely gorgeous, richly-rendered, real Power BI — gradients, glass, depth, real-looking data, polish — or they should be real screenshots.
+### Product visuals
+**This is the section that should carry the whole site, and it's the weakest link.** The product frames on the page are flat solid-color rectangles standing in for the work. They look like wireframes. A visitor's instant read is that the finished site will look like a wireframe too. These need to look like the real thing: gradients, glass, depth, and polish, or they should be real screenshots.
 
 ### Visual storytelling
 The *copy* tells a strong story: problem → what you get → who you are → price → book. But the *visuals* don't tell any story — they're the same card grid repeated eight times regardless of what that section is saying. The "running your business on gut feel and spreadsheets" pain section could *feel* like chaos and blur resolving into clarity. The dashboard section could feel like a light turning on. Instead every emotional beat is delivered in the identical neutral container. The art direction isn't participating in the narrative.
@@ -75,7 +75,7 @@ The *copy* tells a strong story: problem → what you get → who you are → pr
 
 ## The ten highest-impact improvements, ranked
 
-1. **Replace every fake dashboard with genuinely beautiful, real-looking product visuals.** This is #1 by a mile. It's your core promise and your weakest asset. Rich, polished, layered Power BI mock-ups (or real screenshots) with depth, gradient fills, glass, and believable data. Nothing else you do matters if the product looks like a wireframe.
+1. **Replace every flat product frame with a real-looking visual.** This is #1 by a mile. It's the core promise and the weakest asset. Rich, polished frames (or real screenshots) with depth, gradient fills, and glass. Nothing else matters if the work looks like a wireframe.
 
 2. **Light the page.** Introduce a real, directional light source — a warm/cool glow raking across the hero, light pooling behind the product shot, atmospheric gradients. Single biggest "cheap → expensive" lever on a dark site, and it touches nothing but mood.
 

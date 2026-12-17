@@ -1,14 +1,13 @@
 import { useEffect, useRef } from 'react'
 import BookCallLink from './BookCallLink'
 import CountUp from './CountUp'
-import HeroDashboard from './HeroDashboard'
+import SitePreview from './SitePreview'
 
-/** The three outcome numbers that carry the hero's proof — earned, human, and
- *  chart-free. They count up when the hero is first seen. */
+/** Published offer facts. They count up when the hero is first seen. */
 const metrics: { value: number; format: (n: number) => string; label: string; gold?: boolean }[] = [
-  { value: 12400, format: (n) => Math.round(n).toLocaleString(), label: 'SKUs modelled on your own sales history' },
-  { value: 182, format: (n) => `$${Math.round(n)}K`, label: 'cash freed from slow-moving inventory', gold: true },
-  { value: 94, format: (n) => `${Math.round(n)}%`, label: 'forecast accuracy, tracked openly every cycle', gold: true },
+  { value: 750, format: (n) => `$${Math.round(n)}`, label: 'Tech Starter, one time', gold: true },
+  { value: 150, format: (n) => `$${Math.round(n)}`, label: 'Tech Partner, per month', gold: true },
+  { value: 20, format: (n) => `${Math.round(n)} min`, label: 'free call, no long contract' },
 ]
 
 /** Faint concentric survey rings — the "from altitude" brand signature, kept as
@@ -27,30 +26,16 @@ function AltitudeRings() {
   )
 }
 
-/** Small floating forecast card — overlaps the dashboard for depth, the way
- *  Ashby / Retool layer product panels. */
-function ForecastCard() {
-  const pts = [22, 28, 25, 34, 33, 42, 48, 58]
-  const w = 132
-  const h = 40
-  const lo = 18
-  const hi = 62
-  const d = pts.map((v, i) => `${i === 0 ? 'M' : 'L'} ${(4 + (i / (pts.length - 1)) * (w - 8)).toFixed(1)} ${(h - 4 - ((v - lo) / (hi - lo)) * (h - 8)).toFixed(1)}`).join(' ')
+/** Small floating status card — overlaps the site frame for depth. */
+function MissedCallCard() {
   return (
-    <div className="metric-chip rounded-xl px-4 py-3 w-[210px]">
+    <div className="metric-chip rounded-xl px-4 py-3 w-[220px]">
       <div className="flex items-center justify-between mb-2">
-        <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-faint">Forecast · next 30 days</span>
+        <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-faint">Missed call</span>
         <span className="pulse-dot w-[6px] h-[6px] rounded-full" style={{ background: '#2f8fff', color: '#2f8fff' }} />
       </div>
-      <svg width="100%" viewBox={`0 0 ${w} ${h}`} style={{ height: 40, display: 'block' }} aria-hidden="true">
-        <path d={`${d} L ${w - 4} ${h - 4} L 4 ${h - 4} Z`} fill="rgba(47,143,255,0.12)" />
-        <path className="draw-line" d={d} fill="none" stroke="#4a9bff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ ['--len' as string]: 190 }} />
-        <circle cx={w - 4} cy={h - 4 - ((pts[pts.length - 1] - lo) / (hi - lo)) * (h - 8)} r="3" fill="#4a9bff" />
-      </svg>
-      <div className="mt-2 flex items-baseline gap-2">
-        <span className="font-heading font-bold text-[17px] text-text-base leading-none">+12%</span>
-        <span className="font-mono text-[10px] text-secondary font-bold">94% confidence</span>
-      </div>
+      <p className="font-heading font-bold text-[17px] text-text-base leading-none">Text sent</p>
+      <p className="mt-2 font-mono text-[10px] text-secondary font-bold">A missed call still becomes a lead</p>
     </div>
   )
 }
@@ -107,43 +92,41 @@ export default function Hero() {
             <div className="rise-solid mb-7 inline-flex items-center gap-2 hero-kicker rounded-full pl-3 pr-4 py-[7px]">
               <span className="pulse-dot w-[6px] h-[6px] rounded-full flex-shrink-0" style={{ background: '#ffca5c', color: '#ffca5c' }} />
               <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted font-medium">
-                Analytics · Automation · AI
+                Websites · Google · Email
               </span>
             </div>
 
-            <h1 className="font-display text-[42px] md:text-[58px] lg:text-[64px] leading-[0.98] tracking-[-0.028em] text-text-base rise-solid [font-optical-sizing:auto]" style={{ fontWeight: 340 }}>
-              Your data should be{' '}
-              <em className="italic text-secondary" style={{ fontWeight: 420 }}>making you money.</em>
+            <h1 className="font-display text-[42px] md:text-[54px] lg:text-[58px] leading-[0.98] tracking-[-0.028em] text-text-base rise-solid [font-optical-sizing:auto]" style={{ fontWeight: 340 }}>
+              Tech that works for your small business,{' '}
+              <em className="italic text-secondary" style={{ fontWeight: 420 }}>set up right the first time.</em>
             </h1>
 
             <p className="mt-6 text-muted font-medium text-body-lg max-w-[44ch] rise rise-2">
-              We build the dashboards, forecasting, and AI-driven automation that tell
-              a distributor what it's actually making — and what to do next.
+              I build your website, get you found on Google, set up your business email and domain, and stay on call when something breaks. One person, plain answers, fixed prices.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4 rise rise-3">
               <BookCallLink label="hero_book_call" className="btn-primary">
-                Book a Free Discovery Call →
+                Book a free 20-minute call
               </BookCallLink>
               <a
-                href="#dashboard"
+                href="#work"
                 className="link-underline"
                 data-track="cta_click"
-                data-track-label="hero_see_sample_dashboard"
-                data-track-destination="dashboard_section"
+                data-track-label="hero_see_work"
+                data-track-destination="work_section"
               >
-                See a sample dashboard
+                See my work
               </a>
             </div>
 
-            {/* Honest capability line in place of borrowed customer logos. */}
             <p className="mt-8 font-mono text-[11px] uppercase tracking-[0.14em] text-faint rise rise-4">
-              Built on Power BI · SQL · Python — the stack your team already runs
+              Recent work · Tellem.ai marketing site — designed, built, launched
             </p>
           </div>
 
-          {/* Product column — the dashboard is the star, floated on an underglow
-              over faint altitude rings, with a forecast card layered for depth. */}
+          {/* Product column — the site frame, floated on an underglow over faint
+              altitude rings, with a missed-call card layered for depth. */}
           <div className="relative flex justify-center lg:justify-end rise rise-3">
             <div className="pointer-events-none absolute -top-16 -right-10 w-[600px] h-[600px] hidden lg:block" aria-hidden="true">
               <AltitudeRings />
@@ -151,11 +134,11 @@ export default function Hero() {
             <div className="relative w-full max-w-[680px]">
               <div className="dash-underglow" aria-hidden="true" />
               <div className="relative z-10 parallax-back">
-                <HeroDashboard />
+                <SitePreview />
               </div>
-              <div className="hidden lg:block absolute -bottom-12 -left-8 z-20 parallax-fore">
+              <div className="hidden lg:block absolute -bottom-20 -left-6 z-20 parallax-fore">
                 <div className="float-b">
-                  <ForecastCard />
+                  <MissedCallCard />
                 </div>
               </div>
             </div>

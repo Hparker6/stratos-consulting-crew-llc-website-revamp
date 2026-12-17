@@ -11,8 +11,8 @@ import { HAS_BOOKING } from '../lib/site'
  */
 export default function ContactPage() {
   usePageMeta(
-    'Contact: Book a Free Discovery Call',
-    'Book a free 30-minute discovery call with Stratos Consulting Crew. Tell us where it hurts and we will tell you honestly whether analytics can help and what it would take.',
+    'Contact: Book a Free 20-Minute Call',
+    'Book a free 20-minute call with Houston Parker at Stratos Consulting Crew. Tell me what is slowing the business down and I will tell you the price before any work starts.',
     { breadcrumb: 'Contact' },
   )
 
@@ -22,13 +22,13 @@ export default function ContactPage() {
         eyebrow="Contact"
         title={
           <>
-            Tell us where it hurts. <span className="gradient-text italic">We'll tell you the truth.</span>
+            Tell me what is slowing you down. <span className="gradient-text italic">I'll tell you the price.</span>
           </>
         }
         lede={
           HAS_BOOKING
-            ? 'Pick a time on the calendar, or send a note below and we will come back to you within one business day. Either way, the first conversation is free and there is no pitch.'
-            : 'Send a note below and we will come back to you within one business day. The first conversation is free, takes 30 minutes, and there is no pitch.'
+            ? 'Pick a time on the calendar, or send a note below and I will come back within one business day. The first conversation is free and takes 20 minutes.'
+            : 'Send a note below and I will come back within one business day. The first conversation is free and takes 20 minutes.'
         }
       />
       <Contact />

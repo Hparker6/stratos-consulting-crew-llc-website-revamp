@@ -4,24 +4,31 @@ import SectionHeader from './SectionHeader'
 const steps = [
   {
     num: '1',
-    title: 'Discovery Call',
-    line: 'You talk, we listen for the leak — where the money and the hours are going.',
-    meta: 'FREE · 30 MIN',
-    leave: 'A straight read on your biggest operational bottleneck — no pitch, no obligation.',
+    title: 'Free call',
+    line: 'You tell me what is slowing you down.',
+    meta: 'FREE · 20 MIN',
+    leave: 'A straight read on what to fix first. No pitch.',
   },
   {
     num: '2',
-    title: 'Assessment',
-    line: 'We rank your data by what it pays, and quote the work before it starts.',
-    meta: 'FIXED FEE · 1–2 WKS',
-    leave: 'A ranked, fixed-price roadmap — yours to keep, whether we build it or not.',
+    title: 'Fixed quote',
+    line: 'One page, one price, no surprises.',
+    meta: 'IN WRITING',
+    leave: 'A written scope and a price before anything is built.',
   },
   {
     num: '3',
-    title: 'Partnership',
-    line: 'We build it, deploy it, and keep it earning — month to month.',
-    meta: 'MONTH-TO-MONTH',
-    leave: 'Live dashboards, automations, and a monthly working session on the numbers.',
+    title: 'Build',
+    line: 'You review each piece before it goes live.',
+    meta: 'YOU REVIEW',
+    leave: 'Nothing launches until you have seen it.',
+  },
+  {
+    num: '4',
+    title: 'Handoff',
+    line: 'You own your site, domain, and accounts, with a short guide.',
+    meta: 'YOU OWN IT',
+    leave: 'The logins, the site, and a short guide. Tech Partner is optional, and month to month.',
   },
 ]
 
@@ -36,7 +43,7 @@ export default function HowItWorks() {
           align="center"
           title={
             <>
-              Three steps.{' '}
+              Four steps.{' '}
               <em className="emph">
                 No jargon.
               </em>
@@ -47,12 +54,12 @@ export default function HowItWorks() {
         <div className="relative mt-12">
           {/* The engagement rail — a live wire carrying a packet between the three
               stations. A process spine, not a chart. */}
-          <div className="hidden md:block absolute left-[16.6%] right-[16.6%] top-[9px] h-[2px] rounded wire-flow" aria-hidden="true" />
-          <div className="hidden md:block absolute left-[16.6%] right-[16.6%] top-[5px]" aria-hidden="true">
+          <div className="hidden md:block absolute left-[12.5%] right-[12.5%] top-[9px] h-[2px] rounded wire-flow" aria-hidden="true" />
+          <div className="hidden md:block absolute left-[12.5%] right-[12.5%] top-[5px]" aria-hidden="true">
             <span className="journey-packet absolute block w-[9px] h-[9px] rounded-full -ml-[4px]" />
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-6 text-left">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-6 text-left">
             {steps.map((s, i) => (
               <div key={s.num} className="flex flex-col items-center md:items-start" data-reveal data-reveal-delay={i * 90}>
                 <span

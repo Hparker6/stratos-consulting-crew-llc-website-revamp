@@ -30,7 +30,7 @@ export default function usePageMeta(title: string, description: string, opts: Pa
   useEffect(() => {
     const fullTitle = title
       ? `${title} | ${SITE_NAME}`
-      : `${SITE_NAME} | Analytics & Dashboards for Distributors`
+      : `${SITE_NAME} | Tech for Small Businesses`
 
     applyMeta({ title: fullTitle, description, path: pathname, image, type, noindex })
 

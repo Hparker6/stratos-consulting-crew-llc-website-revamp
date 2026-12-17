@@ -26,28 +26,28 @@ function DataGhost() {
 const pains = [
   {
     num: '01',
-    title: 'No visibility into margins',
-    body: "You can't see which product lines and customers actually make you money.",
+    title: 'No site, or one that fails on a phone',
+    body: 'People look you up from the truck or the waiting room. If the page is slow or missing, they call someone else.',
   },
   {
     num: '02',
-    title: 'Cash stuck in inventory',
-    body: 'Excess and slow-moving stock ties up working capital you never get back.',
+    title: 'Hard to find on Google',
+    body: 'The business exists. The Google listing is empty, outdated, or pointing at the wrong hours and phone number.',
   },
   {
     num: '03',
-    title: 'Spreadsheets everywhere',
-    body: 'Reports rebuilt by hand every week, with different numbers in every file.',
+    title: 'Email still on a free account',
+    body: 'The domain was bought once and then forgotten. Customers are still writing to a personal inbox.',
   },
   {
     num: '04',
-    title: 'No demand visibility',
-    body: "You're reordering based on what you remember selling, not what the data says you'll need.",
+    title: 'Missed calls that go nowhere',
+    body: 'You are on a job. The phone rings. By the time you call back, they have already booked someone else.',
   },
   {
     num: '05',
-    title: 'Flying blind on big calls',
-    body: "You spent $50K on a new product line last quarter. Can you tell me if it was worth it?",
+    title: 'Nobody to call when it breaks',
+    body: 'A login, a certificate, or the contact form stops working, and the person who set it up is gone.',
   },
 ]
 
@@ -65,14 +65,13 @@ export default function PainPoints() {
               accent="blue"
               title={
                 <>
-                  You're running a real business on{' '}
+                  The business is real. The tech around it{' '}
                   <em className="emph">
-                    gut feel
-                  </em>{' '}
-                  and spreadsheets.
+                    is not.
+                  </em>
                 </>
               }
-              lede="The numbers to run it already exist — they're just scattered across systems that don't talk. So every real decision waits on a report nobody has time to rebuild."
+              lede="A website, a Google listing, email on your domain, and someone to call when a login stops working. That is the job."
             />
           </div>
 
