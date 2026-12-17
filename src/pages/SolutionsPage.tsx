@@ -1,161 +1,109 @@
 import usePageMeta from '../hooks/usePageMeta'
-import useSectionView from '../hooks/useSectionView'
 import PageHeader from '../components/PageHeader'
 import CTABand from '../components/CTABand'
-import ERPFamiliarity from '../components/ERPFamiliarity'
-import { problems, Problem } from '../data/problems'
-import { getDashboard } from '../components/dashboards'
-
-/** The stack each engagement is typically built with — the concrete "what tech"
- *  answer a buyer wants, folded in when Services merged into Solutions. */
-const toolsBySlug: Record<string, string> = {
-  'executive-visibility': 'Power BI · SQL · your ERP',
-  'customer-profitability': 'SQL · Power BI · Excel',
-  'inventory-optimization': 'Python · SQL · Power BI',
-  'demand-forecasting': 'Python · SQL · Power BI',
-  'purchasing-analytics': 'SQL · Power BI',
-  'sales-reporting': 'Python · SQL · Power Automate',
-}
+import { tiers } from '../data/pricing'
 
 /**
- * Solutions — the pain-point marketing hub. Each section pairs a common
- * supplier problem with our analytics approach and a clearly labeled sample
- * dashboard built from fictional data. Replaces separate Problems +
- * Dashboard Gallery pages.
+ * /solutions is the services page. The route stays /solutions; /services
+ * redirects here. Three offers, plus the one piece of work cleared to show.
  */
+const offers = [
+  {
+    id: 'tech-starter',
+    eyebrow: 'Tech Starter',
+    price: '$750, one time',
+    title: 'Set up right the first time.',
+    body: 'A website, a Google listing, a domain, and business email, done together so the pieces actually connect.',
+  },
+  {
+    id: 'tech-partner',
+    eyebrow: 'Tech Partner',
+    price: '$150/month, month to month',
+    title: 'Someone on call after launch.',
+    body: 'Updates, fixes, renewals, and a quick answer when a tool, account, or login stops working. No long contract.',
+  },
+  {
+    id: 'bigger-projects',
+    eyebrow: 'Bigger projects',
+    price: 'Quoted',
+    title: 'Systems, automation, migrations.',
+    body: 'Systems design, workflow design, automations, and tool migrations. One page, one price, before the work starts.',
+  },
+]
+
 export default function SolutionsPage() {
   usePageMeta(
-    'Solutions: The Supplier Problems We Solve',
-    'The supplier problems we solve, from cash stuck in inventory to gut-feel purchasing and manual reporting, with the analytics approach and a sample dashboard for each.',
-    { breadcrumb: 'Solutions' },
+    'Services: Websites, Google, and Email for Small Businesses',
+    'Tech Starter is $750 once: website, Google Business Profile, domain and email, and missed-call text-back. Tech Partner is $150 a month. Bigger projects are quoted.',
+    { breadcrumb: 'Services' },
   )
 
   return (
     <>
       <PageHeader
-        eyebrow="Solutions"
+        eyebrow="Services"
         title={
           <>
-            The problems are common. <span className="gradient-text italic">The fix is your data.</span>
+            Three ways to start. <span className="gradient-text italic">Two of them have a price.</span>
           </>
         }
-        lede="Six challenges we see across distributors, manufacturers, and wholesalers. For each one: what it costs you, how we attack it, the tools we build it with, and a sample of what you'd see on screen."
+        lede="Tech Starter is a one-time setup. Tech Partner is month to month. Bigger projects, systems design, automation, and migrations, are quoted before they start."
       />
 
-      {/* Jump links */}
       <div className="bg-bg">
         <div className="container-page">
-          <nav className="flex flex-wrap gap-2" aria-label="Jump to a solution">
-            {problems.map((p, i) => (
-              <a
-                key={p.slug}
-                href={`#${p.slug}`}
-                className="chip-outline"
-                data-track="dashboard_interaction"
-                data-track-label={`jump_${p.slug}`}
-              >
-                {`${String(i + 1).padStart(2, '0')} · ${p.eyebrow}`}
+          <nav className="flex flex-wrap gap-2" aria-label="Jump to an offer">
+            {offers.map((o, i) => (
+              <a key={o.id} href={`#${o.id}`} className="chip-outline">
+                {`${String(i + 1).padStart(2, '0')} · ${o.eyebrow}`}
               </a>
             ))}
+            <a href="#work" className="chip-outline">
+              04 · Recent work
+            </a>
           </nav>
         </div>
       </div>
 
       <section className="section-sm bg-bg">
         <div className="container-page space-y-16 lg:space-y-20">
-          {problems.map((p, i) => (
-            <SolutionSection key={p.slug} problem={p} index={i} />
-          ))}
+          {offers.map((offer, i) => {
+            const tier = tiers[i]
+            return (
+              <article key={offer.id} id={offer.id} className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-start">
+                <div>
+                  <p className="eyebrow text-secondary mb-3">{offer.eyebrow}</p>
+                  <h2 className="t-h2">{offer.title}</h2>
+                  <p className="mt-4 text-muted font-medium text-body-lg">{offer.body}</p>
+                  <p className="mt-6 gradient-num font-heading font-extrabold text-[32px] leading-tight tracking-tight">
+                    {offer.price}
+                  </p>
+                </div>
+                <ul className="card p-7 space-y-3">
+                  {tier.features.map((f) => (
+                    <li key={f} className="flex items-start gap-2 text-[15px] text-muted font-medium leading-snug">
+                      <span className="text-secondary font-bold mt-[1px] flex-shrink-0">✓</span>
+                      {f}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            )
+          })}
         </div>
       </section>
 
-      {/* We meet your systems where they are — the ERP-familiarity trust band,
-          folded in from the old Services page. */}
-      <ERPFamiliarity />
+      <section id="work" className="section bg-elevated border-t-hairline">
+        <div className="container-page max-w-3xl">
+          <p className="eyebrow text-primary mb-3">Recent work</p>
+          <h2 className="t-h2">Tellem.ai</h2>
+          <p className="mt-4 text-muted font-medium text-body-lg">
+            Marketing site. Designed, built, and launched.
+          </p>
+        </div>
+      </section>
 
-      <CTABand
-        title="Recognize your business in one of these?"
-        body="That's exactly what the free discovery call is for. Bring the problem, and we'll tell you honestly whether analytics can move it and what it would take."
-      />
+      <CTABand />
     </>
-  )
-}
-
-function SolutionSection({ problem: p, index: i }: { problem: Problem; index: number }) {
-  const dashboard = p.dashboardId ? getDashboard(p.dashboardId) : undefined
-  const viewRef = useSectionView<HTMLElement>(`dashboard_${p.slug}`)
-  return (
-    <article
-      ref={viewRef}
-      id={p.slug}
-      className={`flex flex-col gap-8 lg:gap-12 ${i % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'}`}
-      style={{ scrollMarginTop: 90 }}
-    >
-                {/* Text column */}
-                <div className="flex-1 lg:max-w-[460px]" data-reveal>
-                  <div className="flex items-center gap-3 mb-3">
-                    <span className="font-mono text-[13px] font-bold text-primary tracking-[0.1em]">
-                      {String(i + 1).padStart(2, '0')}
-                    </span>
-                    <span className="eyebrow text-secondary text-[11px]">{p.eyebrow}</span>
-                  </div>
-                  <h2 className="t-h4 text-text-base">
-                    {p.title}
-                  </h2>
-                  <p className="mt-3 text-muted font-medium text-body">{p.challenge[0]}</p>
-
-                  <p className="mt-6 t-label text-faint mb-3">
-                    How we attack it
-                  </p>
-                  <div className="space-y-3">
-                    {p.approach.map((a, n) => (
-                      <div key={a.title} className="flex items-start gap-3">
-                        <span
-                          className="flex-shrink-0 w-[26px] h-[26px] rounded-full flex items-center justify-center font-heading font-bold text-[12px] text-primary mt-[1px] border-[1.5px] border-primary"
-                        >
-                          {n + 1}
-                        </span>
-                        <p className="text-muted font-medium text-body-sm leading-snug">
-                          <span className="text-text-base font-semibold">{`${a.title}.`}</span>
-                          {` ${a.body}`}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-
-                  <p className="mt-6 t-label text-faint mb-3">
-                    What changes
-                  </p>
-                  <ul className="space-y-2">
-                    {p.outcomes.slice(0, 3).map((o) => (
-                      <li key={o} className="flex items-start gap-2 text-[15px] text-muted font-medium leading-snug">
-                        <span className="text-secondary font-bold mt-[1px] flex-shrink-0">✓</span>
-                        {o}
-                      </li>
-                    ))}
-                  </ul>
-
-                  {toolsBySlug[p.slug] && (
-                    <p className="mt-6 pt-5 border-t border-[var(--line-soft)] font-mono text-[11px] uppercase tracking-[0.12em] text-faint">
-                      Built with <span className="text-muted">{toolsBySlug[p.slug]}</span>
-                    </p>
-                  )}
-                </div>
-
-                {/* Dashboard column */}
-                <div className="flex-1 w-full max-w-[620px]" data-reveal data-reveal-delay={140}>
-                  {dashboard && (
-                    <>
-                      {dashboard.mock}
-                      <p className="mt-3 text-faint font-medium text-[13px] leading-relaxed">
-                        <span className="text-muted font-semibold">{`${dashboard.title}.`}</span>
-                        {` Built for ${dashboard.audience.toLowerCase().replace(/\bgms\b/g, 'GMs').replace(/\bmro\b/g, 'MRO')}, and built to answer: ${
-                          dashboard.questions[0].charAt(0).toLowerCase() + dashboard.questions[0].slice(1)
-                        }`}
-                      </p>
-                    </>
-                  )}
-                </div>
-    </article>
   )
 }

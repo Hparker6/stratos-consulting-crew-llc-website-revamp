@@ -30,8 +30,8 @@ export default function Footer() {
               <Logo size={52} />
             </Link>
             <p className="mt-4 text-muted font-medium text-body-sm">
-              Analytics, dashboards, and forecasting for distributors, manufacturers, and wholesalers.
-              Serving clients nationwide.
+              Websites, Google listings, email, and someone to call when something breaks.
+              Dallas–Fort Worth and remote.
             </p>
           </div>
 
@@ -129,7 +129,7 @@ export default function Footer() {
               </Link>
             ))}
           </div>
-          <p className="font-mono text-[14px] text-muted tracking-wide">Built on your data.</p>
+          <p className="font-mono text-[14px] text-muted tracking-wide">You own everything.</p>
         </div>
       </div>
     </footer>

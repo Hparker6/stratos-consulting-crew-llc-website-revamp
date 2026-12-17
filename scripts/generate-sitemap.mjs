@@ -66,10 +66,10 @@ if (INCLUDE_INSIGHTS) {
   routes.push({ path: '/insights', priority: '0.8', changefreq: 'weekly', sources: insightSources })
   // Article slugs mirror src/data/insights.ts
   for (const slug of [
-    'five-numbers-every-distributor-should-review-weekly',
-    'excess-inventory-is-a-data-problem',
-    'forecasting-simple-models-beat-gut-feel',
-    'you-dont-need-a-data-team',
+    'a-website-that-works-on-a-phone',
+    'your-google-listing-is-part-of-the-business',
+    'email-on-your-own-domain',
+    'what-a-fixed-price-engagement-includes',
   ]) {
     routes.push({
       path: `/insights/${slug}`,

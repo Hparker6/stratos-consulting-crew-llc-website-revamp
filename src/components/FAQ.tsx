@@ -9,15 +9,15 @@ export default function FAQ() {
     <section id="faq" className="section bg-surface border-t-hairline border-b-hairline">
       <div className="container-prose text-center">
         <SectionHeader
-          index="07"
+          index="08"
           eyebrow="FAQ"
           accent="blue"
           align="center"
           title={
             <>
-              Questions distributors{' '}
+              Questions owners{' '}
               <em className="emph">
-                ask us.
+                ask.
               </em>
             </>
           }

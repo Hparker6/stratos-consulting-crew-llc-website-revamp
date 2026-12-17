@@ -1,6 +1,6 @@
 # Stratos Consulting Crew LLC — Website
 
-Marketing site for Stratos Consulting Crew LLC (analytics for distributors, manufacturers, and wholesalers). React 18 + Vite + TypeScript + Tailwind, deployed on Netlify from `main`.
+Marketing site for Stratos Consulting Crew LLC (tech consulting for small businesses: websites, Google Business Profile, domains, email, and ongoing support). React 18 + Vite + TypeScript + Tailwind, deployed on Vercel from `main`.
 
 ## Structure
 
@@ -51,8 +51,8 @@ export const ANALYTICS_CONFIG = {
 | `email_click` / `phone_click` | mailto: / tel: links (auto-detected) | ✅ secondary |
 | `nav_click` (`label`) | Header/footer navigation | — |
 | `services_view` (`section`) | Services section scrolled into view | — |
-| `dashboard_view` (`dashboard_id`) | A sample dashboard scrolled into view | — |
-| `dashboard_interaction` (`label`) | Gallery jump chips / dashboard links | — |
+| `section_view` (`section`) | A key section scrolls into view | — |
+| `dashboard_interaction` (`label`) | Legacy name. Current work links report `cta_click`. | — |
 | `scroll_depth` (`percent_scrolled` 25/50/75/100) | Per pageview | — |
 | `outbound_click` / `file_download` | Auto-detected on any link | — |
 | `page_view` | Every SPA route change | — |

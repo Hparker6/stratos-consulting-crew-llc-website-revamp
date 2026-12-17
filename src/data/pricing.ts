@@ -2,85 +2,67 @@
  * Pricing tiers — the single source for the rendered cards (Pricing.tsx) and the
  * Offer/OfferCatalog structured data (lib/schema.ts).
  *
- * `priceLow`/`priceHigh` carry the same numbers the card displays, in a form
- * schema.org can express. Keeping them beside the display string means the
- * markup can never advertise a price the page doesn't show.
+ * Fixed prices are the numbers on the card. A quoted tier has no numeric price,
+ * so the markup cannot advertise a figure the page doesn't show.
  */
 export interface PricingTier {
   name: string
   /** Display string, exactly as rendered on the card. */
   price: string
-  priceLow: number
-  priceHigh: number
-  /** 'project' for one-off engagements, 'month' for the retainer. */
-  unit: 'project' | 'month'
+  /** Null when the engagement is quoted rather than a published price. */
+  priceLow: number | null
+  priceHigh: number | null
+  /** 'project' for one-off work, 'month' for Tech Partner, 'quoted' for custom. */
+  unit: 'project' | 'month' | 'quoted'
   outcome: string
   features: string[]
   featured: boolean
 }
 
-/*
- * Pricing is framed around the business outcome each engagement buys —
- * not the technical deliverables — with the low-risk terms made explicit.
- */
 export const tiers: PricingTier[] = [
   {
-    name: 'Discovery Assessment',
-    price: '$750–$1,500',
+    name: 'Tech Starter',
+    price: '$750',
     priceLow: 750,
-    priceHigh: 1500,
+    priceHigh: 750,
     unit: 'project',
-    outcome: 'Know exactly where the money is hiding.',
+    outcome: 'Set up once, set up right.',
     features: [
-      'A ranked report of your biggest opportunities',
-      'Honest read on what your data can support today',
-      'A 60-minute findings call, and the report is yours to keep',
-      'Stop here if you want; no strings',
-    ],
-    featured: false,
-  },
-  {
-    name: 'Dashboard Package',
-    price: '$4k–$8k',
-    priceLow: 4000,
-    priceHigh: 8000,
-    unit: 'project',
-    outcome: 'One trusted view of the business, updated automatically.',
-    features: [
-      'The end of dueling spreadsheets',
-      'Hours of manual reporting removed weekly',
-      'Numbers your whole team agrees on',
-      '30 days of support included',
+      'A fast, mobile-friendly website (up to 5 pages) with a contact form that reaches your inbox',
+      'Google Business Profile set up or cleaned up',
+      'Your domain and business email set up properly',
+      'Missed-call text-back so a missed call still turns into a lead',
+      'Basic SEO, analytics, and security headers',
     ],
     featured: true,
   },
   {
-    name: 'Forecasting Project',
-    price: '$6k–$12k',
-    priceLow: 6000,
-    priceHigh: 12000,
-    unit: 'project',
-    outcome: 'Buy what will sell. Stock what moves. Free the rest.',
+    name: 'Tech Partner',
+    price: '$150/mo',
+    priceLow: 150,
+    priceHigh: 150,
+    unit: 'month',
+    outcome: 'Someone to call after the launch.',
     features: [
-      'Purchasing driven by evidence, not memory',
-      'Seasonal buys placed on time, sized right',
-      'Cash freed from excess and slow movers',
-      'Forecast accuracy reported openly',
+      'Site updates, fixes, and hosting checks',
+      'Security certificate and domain renewals watched so nothing lapses',
+      'A quick answer when a tool, account, or login stops working',
+      'Month to month. No long contract',
     ],
     featured: false,
   },
   {
-    name: 'Monthly Retainer',
-    price: '$1.5k–$4k/mo',
-    priceLow: 1500,
-    priceHigh: 4000,
-    unit: 'month',
-    outcome: 'An analytics team, without the headcount.',
+    name: 'Bigger projects',
+    price: 'Quoted',
+    priceLow: null,
+    priceHigh: null,
+    unit: 'quoted',
+    outcome: 'Scoped before it starts.',
     features: [
-      'Everything maintained and improving',
-      'Monthly strategy session on the numbers',
-      'New questions answered on priority',
-      'Month-to-month, cancel anytime',
+      'Systems design and workflow design',
+      'Automations',
+      'Tool migrations',
+      'A written quote, one page, before any build',
     ],
     featured: false,
   },
@@ -88,15 +70,15 @@ export const tiers: PricingTier[] = [
 
 export const guarantees = [
   {
-    title: 'Fixed scope, quoted first',
-    body: 'Every engagement is priced before it starts. No open-ended billing, no surprise invoices.',
+    title: 'Fixed price, written first',
+    body: 'Tech Starter and Tech Partner are the prices on the page. Bigger work is quoted before it starts. No open-ended billing.',
   },
   {
     title: 'You own everything',
-    body: 'Dashboards, models, and documentation are built in your systems and stay yours, always.',
+    body: 'You own your site, domain, and accounts, with a short guide. They stay yours whether or not we keep working together.',
   },
   {
-    title: 'Start tiny',
-    body: 'The first call is free and the assessment is a small fixed fee. You risk a conversation, not a budget.',
+    title: 'Month to month',
+    body: 'The first call is free. Tech Partner is month to month. You are never locked into a long contract.',
   },
 ]

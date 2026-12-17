@@ -20,7 +20,7 @@ export default function PrivacyPage() {
             What we collect. <span className="gradient-text italic">And what we don't.</span>
           </>
         }
-        lede="We ask you to trust us with your business data, so we will not be vague about our own. This is the whole policy, in plain English."
+        lede="This is the whole policy for this website, in plain English. Work we do for a client is covered by that engagement's agreement, not by this page."
       />
 
       <section className="section bg-bg">
@@ -33,9 +33,9 @@ export default function PrivacyPage() {
                 Who we are
               </h2>
               <p className="text-muted font-medium text-body">
-                Stratos Consulting Crew LLC is a United States analytics consultancy. This policy covers
-                this website. Data we handle inside a client engagement is governed by that engagement's
-                contract, not by this page.
+                Stratos Consulting Crew LLC is a United States small-business tech consultancy. This policy covers
+                this website. Accounts, sites, and email we set up for a client are governed by that engagement's
+                agreement, not by this page.
               </p>
             </div>
 

@@ -4,7 +4,7 @@ import Hero from '../components/Hero'
 import PainPoints from '../components/PainPoints'
 import Services from '../components/Services'
 import HowItWorks from '../components/HowItWorks'
-import DashboardPreview from '../components/DashboardPreview'
+import RecentWork from '../components/RecentWork'
 import WhoWeHelp from '../components/WhoWeHelp'
 import StatementBand from '../components/StatementBand'
 import About from '../components/About'
@@ -15,7 +15,7 @@ import Contact from '../components/Contact'
 export default function Home() {
   usePageMeta(
     '',
-    'Dashboards, forecasting, and inventory work for small distributors and manufacturers. See which product lines make money and free the cash sitting on your shelves.',
+    'I build your website, get you found on Google, set up your business email and domain, and stay on call when something breaks. Fixed prices. Book a free 20-minute call.',
     // FAQPage belongs ONLY here — this is the one page that renders the FAQ.
     // It is generated from the same array the accordion renders (src/data/faqs.ts),
     // so the markup can never describe questions the page doesn't show.
@@ -31,9 +31,9 @@ export default function Home() {
       <WhoWeHelp />
       <Services />
       <HowItWorks />
-      <DashboardPreview />
+      <RecentWork />
       <StatementBand />
-      <About />
+      <About index="06" />
       <Pricing />
       <FAQ />
       <Contact />

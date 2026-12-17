@@ -21,7 +21,7 @@ export default function NotFoundPage() {
             Back to Home →
           </Link>
           <Link to="/solutions" className="btn-secondary">
-            See Our Solutions
+            See services
           </Link>
         </div>
       </div>

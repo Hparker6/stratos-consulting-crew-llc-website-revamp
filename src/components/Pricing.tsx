@@ -32,23 +32,23 @@ export default function Pricing({ standalone = false }: { standalone?: boolean }
       <div className="container-page text-center">
         {!standalone && (
           <SectionHeader
-            index="06"
+            index="07"
             eyebrow="Pricing"
             accent="gold"
             align="center"
             title={
               <>
-                Start small. Spend more{' '}
+                Fixed prices.{' '}
                 <em className="emph">
-                  only if it pays.
+                  No surprises.
                 </em>
               </>
             }
-            lede="Fixed prices, quoted before the work starts. Every step has to earn the next one."
+            lede="Tech Starter is $750 once. Tech Partner is $150 a month, month to month. Bigger projects are quoted before they start."
           />
         )}
 
-        <div className={`${standalone ? '' : 'mt-12'} grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 text-left`}>
+        <div className={`${standalone ? '' : 'mt-12'} grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 text-left`}>
           {tiers.map((t, i) => (
             <article
               key={t.name}
@@ -60,7 +60,7 @@ export default function Pricing({ standalone = false }: { standalone?: boolean }
             >
               {t.featured && (
                 <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-btn-dark bg-primary px-2 py-1 rounded-xs w-fit mb-3">
-                  Best Starting Point
+                  Start here
                 </span>
               )}
               <p className="t-h5 text-text-base mb-1">{t.name}</p>

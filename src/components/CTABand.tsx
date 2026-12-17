@@ -8,8 +8,8 @@ interface Props {
 
 /** Reusable end-of-page call-to-action band pointing at the discovery call. */
 export default function CTABand({
-  title = 'Ready to see what your data is hiding?',
-  body = 'Thirty minutes, free, no pitch. You describe the problem. We tell you honestly whether better numbers would fix it, and roughly what that would take.',
+  title = 'Tell me what is slowing you down.',
+  body = 'Twenty minutes, free. You describe the problem. I tell you what it would take, and the price, before any work starts.',
 }: Props) {
   return (
     <section className="section bg-bg">
@@ -22,7 +22,7 @@ export default function CTABand({
           <p className="mt-4 text-muted font-medium text-body-lg max-w-xl mx-auto">{body}</p>
           <div className="mt-7 flex flex-wrap justify-center gap-3">
             <BookCallLink label="cta_band_book_call" className="btn-primary">
-              Book a Free Discovery Call →
+              Book a free 20-minute call
             </BookCallLink>
             <Link
               to="/process"

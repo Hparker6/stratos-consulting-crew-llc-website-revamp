@@ -5,26 +5,25 @@ import { pricingSchema } from '../lib/schema'
 import Pricing from '../components/Pricing'
 import CTABand from '../components/CTABand'
 
-const rangeFactors = [
+const notes = [
   {
-    title: 'Number of data sources',
-    body: 'One clean ERP export lands at the bottom of a range. ERP plus accounting plus three spreadsheets of tribal knowledge lands higher.',
+    title: 'Tech Starter is $750',
+    body: 'One time. Website, Google Business Profile, domain and email, missed-call text-back, and basic SEO, analytics, and security headers.',
   },
   {
-    title: 'Data cleanliness',
-    body: 'If item codes, customers, and units are consistent, we move fast. If history needs untangling first, that work is scoped and quoted before we start.',
+    title: 'Tech Partner is $150 a month',
+    body: 'Month to month. Updates, fixes, hosting checks, renewals watched, and a quick answer when something stops working.',
   },
   {
-    title: 'Depth of rollout',
-    body: 'One executive view costs less than views for the exec team, purchasing, and every sales rep. You choose the altitude; the quote follows.',
+    title: 'Bigger projects are quoted',
+    body: 'Systems design, automation, and migrations get a written quote before any work starts. The price does not move unless the scope does, and you approve it.',
   },
 ]
 
 export default function PricingPage() {
   usePageMeta(
-    'Pricing: Transparent, Fixed-Scope Analytics Engagements',
-    'Transparent, fixed-scope pricing for analytics engagements. Discovery assessments from $750, dashboard packages from $4k, forecasting projects, and month-to-month retainers.',
-    // OfferCatalog built from the same tiers the cards render (src/data/pricing.ts).
+    'Pricing: Tech Starter $750, Tech Partner $150 a month',
+    'Fixed prices for small-business tech. Tech Starter is $750 one time. Tech Partner is $150 a month, month to month. Bigger projects are quoted.',
     { breadcrumb: 'Pricing', jsonLd: pricingSchema() },
   )
 
@@ -34,35 +33,27 @@ export default function PricingPage() {
         eyebrow="Pricing"
         title={
           <>
-            No mystery quotes. <span className="gradient-text italic">No runaway invoices.</span>
+            Two fixed prices. <span className="gradient-text italic">One quote when it is bigger.</span>
           </>
         }
-        lede="You shouldn't have to book a call just to learn whether this costs $2,000 or $50,000. Here are the real ranges, what moves you within them, and the terms that keep every engagement low-risk."
+        lede="You should not have to book a call to learn the price of a website and a Google listing. Here are the numbers. Bigger systems work is quoted, in writing, before it starts."
       />
 
-      {/* Reuses the homepage pricing section for a single source of truth. The
-          PageHeader above already introduces the page, so the section's own
-          chapter header is suppressed here to avoid a duplicate "Pricing" intro. */}
       <Pricing standalone />
 
-      <section
-        className="section-sm bg-elevated border-t-hairline"
-      >
+      <section className="section-sm bg-elevated border-t-hairline">
         <div className="container-page">
           <div className="max-w-2xl">
-            <p className="eyebrow text-primary mb-3">Why ranges?</p>
-            <h2 className="t-h3">
-              What moves you within a range.
-            </h2>
+            <p className="eyebrow text-primary mb-3">What you are buying</p>
+            <h2 className="t-h3">The price is the price.</h2>
             <p className="mt-4 text-muted font-medium text-body">
-              Every project is quoted as a fixed price before it starts. The ranges above exist because
-              three things legitimately vary between businesses. You'll know your exact number after the
-              discovery call, in writing.
+              Tech Starter and Tech Partner are not ranges. A free 20-minute call confirms the fit and,
+              for anything beyond those two, turns into a one-page quote.
             </p>
           </div>
 
           <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-5">
-            {rangeFactors.map((f) => (
+            {notes.map((f) => (
               <div key={f.title} className="card p-6">
                 <h3 className="t-h5 text-text-base mb-2">{f.title}</h3>
                 <p className="text-muted font-medium text-caption">{f.body}</p>
@@ -71,18 +62,18 @@ export default function PricingPage() {
           </div>
 
           <p className="mt-8 text-faint font-medium text-caption max-w-2xl">
-            Curious how the phases fit together?{' '}
+            Curious how a project actually runs?{' '}
             <Link to="/process" className="text-primary font-bold hover:underline">
-              See the full process.
+              See the process.
             </Link>{' '}
-            Each step is priced separately and has to earn the next one.
+            Free call, fixed quote, build, handoff.
           </p>
         </div>
       </section>
 
       <CTABand
-        title="Get your exact number."
-        body="A free 30-minute call is all it takes to turn a range into a fixed, written quote, or an honest 'this isn't worth your money yet.'"
+        title="Get a one-page quote."
+        body="A free 20-minute call is enough to confirm Tech Starter or Tech Partner, or to scope a bigger project before anyone starts building."
       />
     </>
   )

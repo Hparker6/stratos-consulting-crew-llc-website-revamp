@@ -8,7 +8,7 @@ import { HAS_LINKEDIN, LINKEDIN_URL } from '../lib/site'
 export default function InsightsPage() {
   usePageMeta(
     'Insights',
-    'Practical analytics thinking for distributors, manufacturers, and wholesalers. Inventory, forecasting, profitability, and reporting, in plain English.',
+    'Notes on websites, Google listings, email, and fixed-price tech setup for small businesses.',
   )
 
   return (
@@ -17,10 +17,10 @@ export default function InsightsPage() {
         eyebrow="Insights"
         title={
           <>
-            Practical analytics thinking, <span className="gradient-text italic">in plain English.</span>
+            Plain notes on the setup, <span className="gradient-text italic">in plain English.</span>
           </>
         }
-        lede="How we think about inventory, forecasting, profitability, and reporting for mid-size suppliers. New pieces publish here and on LinkedIn, and this page is their permanent home."
+        lede="Short notes on websites, Google listings, email, and what a fixed price includes. This section is not linked from the main navigation yet."
       />
 
       <section className="section-sm bg-bg">
@@ -77,7 +77,7 @@ export default function InsightsPage() {
 
       <CTABand
         title="Rather talk it through than read about it?"
-        body="If any of these topics hits close to home, a free discovery call is the fastest way to find out what your own data would say."
+        body="A free 20-minute call is enough to say what is slowing the business down, and what it would cost to fix."
       />
     </>
   )
